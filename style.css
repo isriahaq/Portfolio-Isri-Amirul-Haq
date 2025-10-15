@@ -1,0 +1,329 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap");
+
+:root {
+  --primary-color: #1b263b;
+  --secondary-color: #415a77;
+  --accent-color: #00a8e8;
+  --background-color: #eaeef3;
+  --text-color: #212529;
+  --card-bg-color: #ffffff;
+  --shadow: 0 5px 20px rgba(0, 0, 0, 0.07);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background-color: var(--background-color);
+  color: var(--text-color);
+  line-height: 1.7;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.navbar {
+  background-color: var(--primary-color);
+  padding: 15px 0;
+  position: sticky;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+.navbar .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.nav-brand {
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.5rem;
+  text-decoration: none;
+}
+.nav-menu {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+}
+.nav-menu a {
+  color: #e0e1dd;
+  text-decoration: none;
+  font-weight: 400;
+  transition: color 0.3s ease;
+}
+.nav-menu a:hover {
+  color: var(--accent-color);
+}
+
+.hero {
+  position: relative;
+  padding: 120px 0;
+  color: #fff;
+  text-align: left;
+  background-color: var(--primary-color);
+  background-image: url("assets/hero-image-ilustrasi-teknologi.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(27, 38, 59, 0.7);
+  z-index: 1;
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+.hero-text {
+  max-width: 60%;
+}
+.hero-text h1 {
+  font-size: 3.8rem;
+  margin-bottom: 10px;
+  line-height: 1.2;
+}
+.hero-text .subtitle {
+  font-size: 1.3rem;
+  font-weight: 300;
+  color: var(--accent-color);
+  margin-bottom: 20px;
+}
+.hero-text p {
+  margin-bottom: 30px;
+  font-size: 1.1rem;
+  max-width: 550px;
+}
+.cta-button {
+  background-color: var(--accent-color);
+  color: #fff;
+  padding: 15px 30px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+  display: inline-block;
+}
+.cta-button:hover {
+  background-color: #0095c9;
+  transform: translateY(-3px);
+}
+
+.portfolio-section {
+  padding: 80px 0;
+}
+.portfolio-section h2 {
+  text-align: center;
+  font-size: 2.5rem;
+  margin-bottom: 50px;
+  position: relative;
+  color: var(--primary-color);
+}
+.portfolio-section h2 i {
+  color: var(--accent-color);
+  margin-right: 15px;
+}
+.portfolio-section h2::after {
+  content: "";
+  display: block;
+  width: 80px;
+  height: 4px;
+  background-color: var(--accent-color);
+  margin: 15px auto 0;
+  border-radius: 2px;
+}
+
+/* === CSS UNTUK MASONRY === */
+.portfolio-grid {
+  margin: 0 auto;
+}
+.grid-sizer,
+.portfolio-card {
+  width: 32%; /* Patokan untuk 3 kolom */
+}
+.portfolio-card {
+  margin-bottom: 25px;
+  /* styling lain tetap sama */
+  background-color: var(--card-bg-color);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.portfolio-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+}
+.portfolio-card img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.portfolio-card:hover img {
+  transform: scale(1.05);
+}
+
+.card-content {
+  padding: 25px;
+  position: relative;
+  flex-grow: 1;
+}
+
+.card-content h3 {
+  font-size: 1.25rem;
+  margin-bottom: 10px;
+  color: var(--primary-color);
+}
+.card-content .short-desc {
+  font-size: 0.9rem;
+  color: #6c757d;
+  margin-bottom: 15px;
+}
+
+.long-desc-wrapper {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s ease-in-out;
+}
+.long-desc-content {
+  padding-top: 15px;
+  border-top: 1px solid #eee;
+}
+.long-desc-content p {
+  font-size: 0.9rem;
+  font-weight: 300;
+}
+.portfolio-card.expanded .long-desc-wrapper {
+  max-height: 500px;
+}
+.expand-btn {
+  background: none;
+  border: none;
+  color: var(--secondary-color);
+  font-size: 1.2rem;
+  cursor: pointer;
+  position: absolute;
+  bottom: 20px;
+  right: 25px;
+  transition: color 0.3s ease;
+  z-index: 2;
+  padding: 5px;
+}
+.expand-btn:hover {
+  color: var(--accent-color);
+}
+.expand-btn i {
+  transition: transform 0.3s ease;
+}
+.portfolio-card.expanded .expand-btn i {
+  transform: rotate(180deg);
+}
+
+footer {
+  background-color: var(--primary-color);
+  color: #fff;
+  text-align: center;
+  padding: 25px 0;
+  margin-top: 60px;
+}
+
+.hamburger-menu {
+  display: none;
+  cursor: pointer;
+}
+.hamburger-menu .bar {
+  display: block;
+  width: 25px;
+  height: 3px;
+  margin: 5px auto;
+  background-color: #fff;
+  transition: all 0.3s ease-in-out;
+}
+
+@media (max-width: 1200px) {
+  .grid-sizer,
+  .portfolio-card {
+    width: 48%; /* 2 kolom */
+  }
+}
+@media (max-width: 768px) {
+  .hamburger-menu {
+    display: block;
+  }
+  .hamburger-menu.active .bar:nth-child(2) {
+    opacity: 0;
+  }
+  .hamburger-menu.active .bar:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+  }
+  .hamburger-menu.active .bar:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+  }
+
+  .nav-menu {
+    position: absolute;
+    left: -100%;
+    top: 70px;
+    background-color: var(--primary-color);
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    transition: 0.3s;
+    box-shadow: 0 10px 10px rgba(0, 0, 0, 0.1);
+  }
+  .nav-menu li {
+    width: 100%;
+    text-align: center;
+  }
+  .nav-menu a {
+    display: block;
+    padding: 20px 0;
+    width: 100%;
+  }
+  .nav-menu.active {
+    left: 0;
+  }
+
+  .hero-content {
+    flex-direction: column;
+    text-align: center;
+  }
+  .hero-text {
+    margin-bottom: 30px;
+    max-width: 100%;
+  }
+  .hero-text p {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .grid-sizer,
+  .portfolio-card {
+    width: 98%; /* 1 kolom */
+  }
+}
